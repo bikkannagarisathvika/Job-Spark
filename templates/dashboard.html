@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Dashboard - Job Spark</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>Welcome, {{ name }}</h1>
+    </header>
+
+    <div class="container">
+      <h3>Your Notifications:</h3>
+      {% if notifications %}
+      <ul style="color: green">
+        {% for note in notifications %}
+        <li>{{ note.message }}</li>
+        {% endfor %}
+      </ul>
+      <form action="/mark-notifications-read" method="GET">
+        <button type="submit">Mark All as Read</button>
+      </form>
+      {% else %}
+      <p>No new notifications.</p>
+      {% endif %}
+
+      <br /><br />
+      <a href="/upload"><button>Upload Resume [&] Preferences</button></a>
+      <a href="/jobs"><button>Find Jobs</button></a>
+      <a href="/add-job"><button>Add Job (Admin)</button></a>
+      <a href="/logout"><button>Logout</button></a>
+    </div>
+  </body>
+</html>

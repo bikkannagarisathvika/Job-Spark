@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Add Job - Admin</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <header><h1>Post a New Job</h1></header>
+    <div class="container">
+      {% with messages = get_flashed_messages() %} {% if messages %}
+      <ul style="color: green">
+        {% for message in messages %}
+        <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %} {% endwith %}
+
+      <form method="POST">
+        <input
+          type="text"
+          name="job_title"
+          placeholder="Job Title"
+          required
+        /><br />
+        <input
+          type="text"
+          name="company_name"
+          placeholder="Company Name"
+          required
+        /><br />
+        <input
+          type="text"
+          name="location"
+          placeholder="Location"
+          required
+        /><br />
+        <input
+          type="number"
+          name="salary"
+          placeholder="Salary"
+          required
+        /><br />
+        <input
+          type="text"
+          name="job_type"
+          placeholder="Job Type (Full-time, Part-time, etc)"
+          required
+        /><br />
+        <button type="submit">Add Job</button>
+      </form>
+
+      <p><a href="/dashboard">Back to Dashboard</a></p>
+    </div>
+  </body>
+</html>

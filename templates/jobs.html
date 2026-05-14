@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Matched Jobs - Job Spark</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <header><h1>Matched Jobs for You</h1></header>
+    <div class="container">
+      {% if jobs %}
+      <ul>
+        {% for job in jobs %}
+        <li>
+          <strong>{{ job.job_title }}</strong> at {{ job.company_name }}<br />
+          Location: {{ job.location }}<br />
+          Salary: ₹{{ job.salary }}<br />
+          Type: {{ job.job_type }}
+        </li>
+        <br />
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>No jobs match your preferences right now.</p>
+      {% endif %}
+      <p><a href="/dashboard">Back to Dashboard</a></p>
+    </div>
+  </body>
+</html>

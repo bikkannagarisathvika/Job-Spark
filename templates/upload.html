@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Upload Resume[&] Certificates</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>Upload Documents</h1>
+    </header>
+    <div class="container">
+      {% with messages = get_flashed_messages() %} {% if messages %}
+      <ul style="color: green">
+        {% for message in messages %}
+        <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %} {% endwith %}
+
+      <form method="POST" enctype="multipart/form-data">
+        <label>Resume (PDF/DOCX):</label><br />
+        <input type="file" name="resume" required /><br />
+
+        <label>Certificate (PDF/DOCX):</label><br />
+        <input type="file" name="certificate" required /><br />
+
+        <label>Expected Salary:</label><br />
+        <input type="number" name="salary" required /><br />
+
+        <label>Preferred Location:</label><br />
+        <input type="text" name="location" required /><br />
+
+        <button type="submit">Submit</button>
+      </form>
+
+      <p><a href="/dashboard">Back to Dashboard</a></p>
+    </div>
+  </body>
+</html>
